@@ -1,6 +1,8 @@
 require('dotenv').config()
 
 const app = require('./src/app')
+const cors=require('cors')
+app.use(cors())
 const connectDatabase = require('./src/config/db')
 
 const port = process.env.PORT || 5000
