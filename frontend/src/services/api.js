@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://fintrack-2-bzq6.onrender.com/'
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('fintrack_token')
