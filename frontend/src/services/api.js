@@ -1,10 +1,6 @@
-<<<<<<< HEAD
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'https://fintrack-7-znvi.onrender.com'
 ).replace(/\/+$/, '')
-=======
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://fintrack-2-bzq6.onrender.com'
->>>>>>> 0b346e9727fadc0258ce7f53b2d1d604328584f8
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('fintrack_token')
