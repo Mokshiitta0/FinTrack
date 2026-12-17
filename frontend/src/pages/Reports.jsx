@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FileDown, CalendarDays } from 'lucide-react'
-import { apiRequest } from '../services/api'
+import { API_BASE_URL, apiRequest } from '../services/api'
 
 function formatCurrency(amount) {
   return new Intl.NumberFormat('en-IN', {
@@ -42,7 +42,7 @@ export default function ReportsPage() {
   function download(format) {
     const token = localStorage.getItem('fintrack_token')
     const params = rangeType === 'monthly' ? `month=${month}` : `year=${year}`
-    const url = `http://localhost:5000/api/reports/export/${format}?${params}`
+    const url = `${API_BASE_URL}/api/reports/export/${format}?${params}`
     fetch(url, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
         if (!response.ok) throw new Error('Report download failed.')
